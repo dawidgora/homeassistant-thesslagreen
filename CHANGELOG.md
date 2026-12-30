@@ -5,6 +5,12 @@ Entries under **Unreleased** describe development changes awaiting a release.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-30
+
+### Changed
+
+- List the fork maintainer in the integration manifest.
+
 ## [0.4.1] - 2026-12-30
 
 ### Added
