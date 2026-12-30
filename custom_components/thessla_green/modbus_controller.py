@@ -8,9 +8,9 @@ from dataclasses import dataclass, field as dataclass_field
 from pymodbus.client import AsyncModbusTcpClient
 
 from .const import (
+    AIRPACK4_MODELS,
     DEVICE_PARTICLE,
     DEVICE_REKUPERATOR,
-    DEVICE_AIRPACK4,
     PARTICLE_EXTENDED_ALARMS_VERSION,
     PARTICLE_FIRMWARE_REGISTER,
     PARTICLE_HOLDING_BLOCKS,
@@ -44,7 +44,7 @@ class UnsupportedRegister(ControllerException):
 class ThesslaGreenModbusController:
     def __init__(self, host: str, port: int, slave_id: int, update_interval: int = 30,
                  device_type: str = DEVICE_REKUPERATOR):
-        if device_type not in (DEVICE_REKUPERATOR, DEVICE_PARTICLE, DEVICE_AIRPACK4):
+        if device_type not in (DEVICE_REKUPERATOR, DEVICE_PARTICLE, *AIRPACK4_MODELS):
             raise ValueError(f"Unknown device type: {device_type}")
         self._host = host
         self._port = port
@@ -101,7 +101,7 @@ class ThesslaGreenModbusController:
             await self._ensure_connected()
             now = time.monotonic()
             data = ControllerData()
-            if self._device_type == DEVICE_AIRPACK4:
+            if self._device_type in AIRPACK4_MODELS:
                 await self._fetch_airpack4(data, now)
                 if self._last_update_timestamp is not None:
                     data.update_interval = round(now - self._last_update_timestamp, 2)

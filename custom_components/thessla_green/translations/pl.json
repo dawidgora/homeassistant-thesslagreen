@@ -15,7 +15,7 @@
   },
   "options": {
     "step": {
-      "init": {"title": "Opcje", "description": "Wybierz AirPack4 300h, aby włączyć funkcje sterownika 4.89. Wskaż zainstalowany system kontroli filtrów, aby udostępnić odpowiednie przyciski potwierdzenia wymiany. Sensor mocy jest opcjonalny dla COP.", "data": {"sensor_power": "Sensor poboru mocy (W lub kW)", "recuperator_model": "Model rekuperatora", "filter_control": "System kontroli filtrów"}}
+      "init": {"title": "Opcje", "description": "Wybierz swój model AirPack4, aby włączyć funkcje sterownika 4.89. Wskaż zainstalowany system kontroli filtrów, aby udostępnić odpowiednie przyciski potwierdzenia wymiany. Sensor mocy jest opcjonalny dla COP.", "data": {"sensor_power": "Sensor poboru mocy (W lub kW)", "recuperator_model": "Model rekuperatora", "filter_control": "System kontroli filtrów"}}
     },
     "error": {"entity_not_found": "Wybrany sensor nie istnieje", "invalid_power_unit": "Wybierz sensor mocy z jednostką W lub kW"}
   }

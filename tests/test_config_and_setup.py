@@ -9,13 +9,13 @@ from homeassistant.exceptions import ConfigEntryNotReady
 import voluptuous as vol
 
 from custom_components.thessla_green.config_flow import ThesslaGreenConfigFlow
-from custom_components.thessla_green.const import DOMAIN, DEVICE_AIRPACK4
+from custom_components.thessla_green.const import DOMAIN, DEVICE_AIRPACK4, DEVICE_AIRPACK4_400H
 from custom_components.thessla_green.modbus_controller import ControllerData
 from custom_components.thessla_green.options_flow import ThesslaGreenOptionsFlowHandler
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("device_type,slave", [("particle", 30), ("rekuperator", 10), (DEVICE_AIRPACK4, 10)])
+@pytest.mark.parametrize("device_type,slave", [("particle", 30), ("rekuperator", 10), (DEVICE_AIRPACK4, 10), (DEVICE_AIRPACK4_400H, 10)])
 async def test_device_config(device_type, slave):
     flow = ThesslaGreenConfigFlow()
     flow.async_set_unique_id = AsyncMock()
@@ -67,7 +67,7 @@ async def test_platform_routes_to_correct_entities(platform, particle_count, leg
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("device_type", [None, "particle", DEVICE_AIRPACK4])
+@pytest.mark.parametrize("device_type", [None, "particle", DEVICE_AIRPACK4, DEVICE_AIRPACK4_400H])
 async def test_setup_controller_profile_and_unload(device_type):
     integration = import_module("custom_components.thessla_green")
     data = {"host": "gateway", "port": 502, "slave": 30}

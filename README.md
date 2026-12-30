@@ -26,7 +26,7 @@ Przesyłanie surowych ramek RTU przez TCP nie jest obsługiwane.
 
 | Profil w konfiguracji | Domyślny slave ID | Przeznaczenie |
 | --- | --- | --- |
-| **AirPack4 300h** | 10 | Rozbudowane funkcje użytkownika dla sterownika 4.89 / TG-02 0.30 |
+| **AirPack4 300h / 400h** | 10 | Rozbudowane funkcje użytkownika dla sterownika 4.89 / TG-02 0.30 |
 | **Particle+** | 30 | Particle+500 z osobnym adresem Modbus |
 | **Rekuperator — profil ogólny** | 10 | Dotychczasowa mapa integracji, zachowana dla istniejących wpisów |
 

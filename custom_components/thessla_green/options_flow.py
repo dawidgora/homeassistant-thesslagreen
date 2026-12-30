@@ -5,7 +5,7 @@ from homeassistant import config_entries
 from homeassistant.helpers.selector import selector
 
 from .particle import is_particle
-from .const import CONF_RECUPERATOR_MODEL, CONF_FILTER_CONTROL, DEVICE_AIRPACK4, DEVICE_REKUPERATOR, FILTER_CONTROLS, device_type
+from .const import AIRPACK4_MODELS, CONF_RECUPERATOR_MODEL, CONF_FILTER_CONTROL, DEVICE_REKUPERATOR, FILTER_CONTROLS, device_type
 
 DISPLAY_KEY = "Sensor poboru mocy (W lub kW)"
 POWER_SENSOR = "sensor_power"
@@ -50,7 +50,7 @@ class ThesslaGreenOptionsFlowHandler(config_entries.OptionsFlow):
             step_id="init",
             data_schema=vol.Schema({
                 vol.Optional(CONF_RECUPERATOR_MODEL, default=device_type(self._entry)):
-                    vol.In({DEVICE_REKUPERATOR: "Rekuperator — profil ogólny", DEVICE_AIRPACK4: "AirPack4 300h"}),
+                    vol.In({DEVICE_REKUPERATOR: "Rekuperator — profil ogólny", **AIRPACK4_MODELS}),
                 vol.Optional(CONF_FILTER_CONTROL, default=self._entry.options.get(CONF_FILTER_CONTROL, "unknown")):
                     vol.In(FILTER_CONTROLS),
                 vol.Optional(POWER_SENSOR, **defaults): selector({

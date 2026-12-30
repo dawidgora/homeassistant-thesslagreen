@@ -5,6 +5,12 @@ Entries under **Unreleased** describe development changes awaiting a release.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-30
+
+### Added
+
+- AirPack4 400h model, sharing the register map and entity identities of the 300h profile.
+
 ## [0.4.0] - 2026-10-08
 
 ### Added

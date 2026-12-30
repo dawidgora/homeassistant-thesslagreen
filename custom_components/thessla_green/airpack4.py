@@ -1,4 +1,4 @@
-"""AirPack4 300h entities for the documented 4.89 user interface."""
+"""AirPack4 entities for the documented 4.89 user interface."""
 
 from datetime import date, timedelta
 
@@ -12,12 +12,12 @@ from homeassistant.const import EntityCategory
 from homeassistant.exceptions import HomeAssistantError
 
 from .airpack4_registers import ALARMS, NUMBER_SETTINGS, SPECIAL_MODES, WORK_MODES
-from .const import CONF_FILTER_CONTROL, DEVICE_AIRPACK4, DOMAIN, device_type
+from .const import AIRPACK4_MODELS, CONF_FILTER_CONTROL, DOMAIN, device_type
 from .entity import ModbusEntity, integer_setting
 
 
 def is_airpack4(entry):
-    return device_type(entry) == DEVICE_AIRPACK4
+    return device_type(entry) in AIRPACK4_MODELS
 
 
 def temperature(raw):
@@ -37,7 +37,7 @@ def compilation_date(raw):
     return date(2000, 1, 1) + timedelta(days=raw)
 
 
-def device_information(data):
+def device_information(data, entry):
     """Report measured versions rather than hard-coding the expected firmware."""
     firmware = None
     if (0 in data.input and 1 in data.input
@@ -53,7 +53,7 @@ def device_information(data):
     if (all(value is not None and 0 <= value <= 255 for value in serial_values)
             and any(serial_values)):
         serial = "".join(f"{value:02x}" for value in serial_values)
-    return {"model": "AirPack4 300h", "firmware": firmware, "tg02": tg02, "serial": serial}
+    return {"model": AIRPACK4_MODELS[device_type(entry)], "firmware": firmware, "tg02": tg02, "serial": serial}
 
 
 class AirpackEntity(ModbusEntity):
@@ -69,10 +69,10 @@ class AirpackEntity(ModbusEntity):
 
     @property
     def device_info(self):
-        information = device_information(self.coordinator.safe_data)
+        information = device_information(self.coordinator.safe_data, self._entry)
         info = {
             "identifiers": {(DOMAIN, str(self._entry.data.get("slave", 10)))},
-            "name": "Thessla Green AirPack4 300h",
+            "name": f"Thessla Green {information['model']}",
             "manufacturer": "Thessla Green", "model": information["model"],
         }
         if information["firmware"]:
@@ -118,7 +118,7 @@ class AirpackSensor(AirpackEntity, SensorEntity):
     @property
     def native_value(self):
         if self._address is None:
-            return device_information(self.coordinator.safe_data)[self._key]
+            return device_information(self.coordinator.safe_data, self._entry)[self._key]
         value = self.raw_value
         return None if value is None else self._decoder(value) if self._decoder else value
 
@@ -130,7 +130,7 @@ class AirpackSensor(AirpackEntity, SensorEntity):
     def extra_state_attributes(self):
         if self._key == "model":
             return {
-                "profile": "AirPack4 300h / controller 4.89 / TG-02 0.30",
+                "profile": f"{self.native_value} / controller 4.89 / TG-02 0.30",
                 "unsupported_registers": sorted(
                     f"{kind}: {address}" for kind, address in
                     getattr(self.coordinator.controller, "_unsupported_registers", set())

@@ -176,3 +176,17 @@ async def test_controller_name_uses_one_ascii_block(coordinator, entry):
         await text.async_set_value("Rekuperator Łódź")
     with pytest.raises(HomeAssistantError):
         await text.async_set_value("This name is too long")
+
+
+def test_400h_shares_the_300h_profile(coordinator, entry):
+    larger = SimpleNamespace(entry_id="airpack", data={"device_type": "rekuperator", "slave": 10},
+                             options={"recuperator_model": "airpack4_400h"})
+    assert is_airpack4(larger)
+    sensors = entities("sensor", coordinator, larger)
+    assert sensors["model"].native_value == "AirPack4 400h"
+    assert sensors["model"].device_info["model"] == "AirPack4 400h"
+    assert sensors["model"].device_info["name"] == "Thessla Green AirPack4 400h"
+    assert sensors["model"].extra_state_attributes["profile"].startswith("AirPack4 400h")
+    for platform in ("sensor", "number", "select", "switch", "binary_sensor", "button", "time"):
+        assert ({item._attr_unique_id for item in airpack4_entities(platform, coordinator, larger)}
+                == {item._attr_unique_id for item in airpack4_entities(platform, coordinator, entry)})

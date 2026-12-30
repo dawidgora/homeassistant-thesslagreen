@@ -5,7 +5,7 @@ from homeassistant.data_entry_flow import FlowResult
 
 from .const import (DOMAIN, CONF_SLAVE, CONF_DEVICE_TYPE, DEVICE_PARTICLE,
                     DEVICE_REKUPERATOR, DEFAULT_PARTICLE_SLAVE)
-from .const import DEVICE_AIRPACK4
+from .const import AIRPACK4_MODELS
 
 
 class ThesslaGreenConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -23,7 +23,7 @@ class ThesslaGreenConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema({
                 vol.Required(CONF_DEVICE_TYPE, default=DEVICE_REKUPERATOR):
                     vol.In({DEVICE_REKUPERATOR: "Rekuperator — profil ogólny",
-                            DEVICE_AIRPACK4: "AirPack4 300h", DEVICE_PARTICLE: "Particle+"}),
+                            **AIRPACK4_MODELS, DEVICE_PARTICLE: "Particle+"}),
             }),
         )
 
@@ -34,7 +34,8 @@ class ThesslaGreenConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             )
             self._abort_if_unique_id_configured()
             return self.async_create_entry(
-                title={DEVICE_PARTICLE: "Thessla Green Particle+", DEVICE_AIRPACK4: "Thessla Green AirPack4 300h"}.get(self._device_type, "Thessla Green"),
+                title={DEVICE_PARTICLE: "Thessla Green Particle+",
+                       **{key: f"Thessla Green {name}" for key, name in AIRPACK4_MODELS.items()}}.get(self._device_type, "Thessla Green"),
                 data={**user_input, CONF_DEVICE_TYPE: self._device_type},
             )
 

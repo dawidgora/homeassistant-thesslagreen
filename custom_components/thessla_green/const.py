@@ -3,6 +3,12 @@ CONF_DEVICE_TYPE = "device_type"
 DEVICE_REKUPERATOR = "rekuperator"
 DEVICE_PARTICLE = "particle"
 DEVICE_AIRPACK4 = "airpack4_300h"
+DEVICE_AIRPACK4_400H = "airpack4_400h"
+# Sizes sharing the documented AirPack4 register map; they differ in name only.
+AIRPACK4_MODELS = {
+    DEVICE_AIRPACK4: "AirPack4 300h",
+    DEVICE_AIRPACK4_400H: "AirPack4 400h",
+}
 CONF_RECUPERATOR_MODEL = "recuperator_model"
 CONF_FILTER_CONTROL = "filter_control"
 FILTER_CONTROLS = {
