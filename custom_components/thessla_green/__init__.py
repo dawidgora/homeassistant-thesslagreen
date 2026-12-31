@@ -5,7 +5,7 @@ from homeassistant.helpers.typing import ConfigType
 from .const import DOMAIN, CONF_HOST, CONF_PORT, CONF_SLAVE, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
 from .modbus_controller import ThesslaGreenModbusController
 from .coordinator import ThesslaGreenCoordinator
-from .const import device_type
+from .const import AIRPACK4_MODELS, device_type
 
 import logging
 
@@ -41,6 +41,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         controller=controller,
         scan_interval=update_interval,
         config_entry=entry,
+        sync_clock=device_type(entry) in AIRPACK4_MODELS,
     )
 
     try:

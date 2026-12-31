@@ -139,6 +139,9 @@ i część alarmów.
 - Edycja intensywności zachowuje temperaturę w tym samym rejestrze i odwrotnie.
 - Harmonogram jest odczytywany **co 5 minut** oraz ponownie po zapisie z HA.
   Zmiany z panelu mogą być widoczne z takim opóźnieniem.
+- **Zegar centrali jest synchronizowany** z czasem lokalnym Home Assistant przy starcie
+  integracji i raz na dobę po 03:30, także po zmianie czasu. Zapis następuje tylko
+  przy różnicy ponad 30 sekund lub błędnej dacie albo dniu tygodnia.
 
 ### Filtry
 

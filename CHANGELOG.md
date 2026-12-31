@@ -5,6 +5,14 @@ Entries under **Unreleased** describe development changes awaiting a release.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+### Added
+
+- AirPack4 clock synchronization with Home Assistant local time at startup and once
+  a day after 03:30, which also covers daylight-saving changes. The clock is written
+  only when it is more than 30 seconds off or its date or weekday is invalid.
+
 ## [0.4.2] - 2026-12-30
 
 ### Changed

@@ -136,6 +136,9 @@ exposed in the same way.
   and vice versa.
 - Schedules are read **every five minutes** and refreshed after HA writes.
   Panel changes may take that long to appear.
+- **The unit's clock is synchronized** with Home Assistant local time when the
+  integration starts and once a day after 03:30, including after DST changes. It is
+  written only when more than 30 seconds off or when its date or weekday is invalid.
 
 ### Filters
 

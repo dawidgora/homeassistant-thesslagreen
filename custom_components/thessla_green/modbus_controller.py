@@ -19,6 +19,7 @@ from .airpack4_registers import (
     REQUIRED_HOLDING, OPTIONAL_HOLDING, SCHEDULE_REGISTERS,
     INPUT_REGISTERS, COIL_REGISTERS, DISCRETE_REGISTERS, register_blocks,
 )
+from .airpack4_clock import CLOCK_ADDRESS, CLOCK_COUNT, clock_needs_update, encode_datetime
 from .particle_registers import OPTIONAL_BLOCKS, MODERN_BLOCKS, HISTORY_BLOCKS, MODERN_HISTORY_BLOCKS
 
 _LOGGER = logging.getLogger(__name__)
@@ -156,6 +157,23 @@ class ThesslaGreenModbusController:
                 raise
             except Exception as error:
                 raise ControllerException(f"Exception writing registers at {address}: {error}") from error
+
+    async def sync_clock(self, local_now) -> bool:
+        """Correct the AirPack4 clock if it is off; local_now returns naive local time."""
+        async with self._controller_lock:
+            await self._ensure_connected()
+            current = await self._read_values(
+                self._client.read_holding_registers, CLOCK_ADDRESS, CLOCK_COUNT, "holding registers")
+            if not clock_needs_update(current, local_now()):
+                return False
+            try:
+                result = await self._client.write_registers(
+                    address=CLOCK_ADDRESS, values=encode_datetime(local_now()), device_id=self._slave)
+            except Exception as error:
+                raise ControllerException(f"Exception writing the clock: {error}") from error
+            if result.isError():
+                raise ControllerException("Failed to write the clock")
+            return True
 
     async def _read_optional_block(self, method, start, count, target, kind, field="registers"):
         missing = self._unsupported_registers
